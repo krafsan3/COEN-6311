@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Browse All Courses · ConcordiaBook{% endblock %}
+
+{% block content %}
+  <h2>Browse All Textbooks</h2>
+  <p class="muted">{{ total }} textbook{{ total|pluralize }} listed · grouped by course code</p>
+
+  {% if grouped %}
+    {% for course, books in grouped.items %}
+      <section class="panel">
+        <header class="panel-header">
+          <h3>{{ course }}</h3>
+        </header>
+        <div class="grid">
+          {% for b in books %}
+            <article class="card">
+              <div class="card-title">{{ b.title }}</div>
+              <div class="card-sub">by {{ b.author }}</div>
+              <div class="meta">
+                {% if b.edition %}<span class="pill">Edition: {{ b.edition }}</span>{% endif %}
+                {% if b.year %}<span class="pill">{{ b.year }}</span>{% endif %}
+                <span class="pill">{{ b.get_condition_display }}</span>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  {% else %}
+    <div class="empty"><p>No textbooks listed yet.</p></div>
+  {% endif %}
+{% endblock %}

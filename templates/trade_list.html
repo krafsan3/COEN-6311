@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Trade: {{ course_code }} · ConcordiaBook{% endblock %}
+
+{% block content %}
+  <h2>Available for Trade — {{ course_code }}</h2>
+  <p class="muted">Other students’ HAVEs (your own items are hidden).</p>
+
+  {% if page_obj.object_list %}
+    <div class="grid">
+      {% for book in page_obj.object_list %}
+        <article class="card">
+          <div class="card-title">{{ book.title }}</div>
+          <div class="card-sub">by {{ book.author }}</div>
+          <div class="meta">
+            {% if book.edition %}<span class="pill">Edition: {{ book.edition }}</span>{% endif %}
+            <span class="pill">Condition: {{ book.get_condition_display }}</span>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="pager">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">‹ Prev</a>{% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next ›</a>{% endif %}
+    </div>
+    <p class="muted">{{ total }} listing{{ total|pluralize }} found.</p>
+  {% else %}
+    <div class="empty">
+      <p>No one is offering {{ course_code }} right now.</p>
+    </div>
+  {% endif %}
+{% endblock %}

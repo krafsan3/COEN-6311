@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · ConcordiaBook{% endblock %}
+{% block content %}
+  <h2>Dashboard</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">My HAVEs</div>
+      <p><strong>{{ have_count }}</strong> textbook{{ have_count|pluralize }}</p>
+      <a class="btn" href="{% url 'my_textbooks' %}">View my HAVEs</a>
+    </div>
+    <div class="card">
+      <div class="card-title">My NEEDs</div>
+      <p><strong>{{ need_count }}</strong> need{{ need_count|pluralize }}</p>
+      <a class="btn" href="{% url 'my_needs' %}">View my NEEDs</a>
+    </div>
+    <div class="card">
+      <div class="card-title">Potential Matches</div>
+      <p><strong>{{ match_count }}</strong> listing{{ match_count|pluralize }}</p>
+      <a class="btn" href="{% url 'my_needs' %}">See matches</a>
+    </div>
+  </div>
+
+  <h3 style="margin-top:1.2rem;">Recent HAVEs</h3>
+  {% if recent_haves %}
+    <div class="grid">
+      {% for book in recent_haves %}
+        <article class="card">
+          <div class="card-title">{{ book.title }}</div>
+          <div class="card-sub">by {{ book.author }}</div>
+          <div class="meta">
+            {% if book.edition %}<span class="pill">Edition: {{ book.edition }}</span>{% endif %}
+            <span class="pill">Course: {{ book.course_code }}</span>
+            <span class="pill">Condition: {{ book.get_condition_display }}</span>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty"><p>No items yet. <a href="{% url 'add_textbook' %}">Add your first textbook</a>.</p></div>
+  {% endif %}
+{% endblock %}

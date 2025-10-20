@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Create Borrow Request · ConcordiaBook{% endblock %}
+{% block content %}
+  <h2>Create a borrow request</h2>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save request</button>
+    <a class="btn secondary" href="{% url 'my_needs' %}">Cancel</a>
+  </form>
+{% endblock %}

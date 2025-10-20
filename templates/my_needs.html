@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Borrow Requests · ConcordiaBook{% endblock %}
+{% block content %}
+  <h2>Borrow Requests</h2>
+  {% if needs_data %}
+    {% for row in needs_data %}
+      <section class="panel">
+        <header class="panel-header">
+          <strong>{{ row.need.course_code }}</strong>
+          <span class="muted">Preferred condition: {{ row.need.get_preferred_condition_display }}</span>
+        </header>
+
+        <div class="panel-body">
+          <div class="two-col">
+            <div>
+              <h3 class="small">Official textbooks</h3>
+              {% if row.fowler_books %}
+                <ul class="list">
+                  {% for b in row.fowler_books %}
+                    <li><strong>{{ b.title }}</strong> by {{ b.author }}
+                      {% if b.edition %} ({{ b.edition }} ed.){% endif %}
+                      {% if b.year %}, {{ b.year }}{% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p class="muted">No official book listed for {{ row.need.course_code }}.</p>
+              {% endif %}
+            </div>
+
+            <div>
+              <h3 class="small">Matches to borrow</h3>
+              {% if row.matches %}
+                <div class="grid">
+                  {% for tb in row.matches %}
+                    <article class="card">
+                      <div class="card-title">{{ tb.title }}</div>
+                      <div class="card-sub">by {{ tb.author }}</div>
+                      <div class="meta">
+                        {% if tb.edition %}<span class="pill">Edition: {{ tb.edition }}</span>{% endif %}
+                        <span class="pill">Condition: {{ tb.get_condition_display }}</span>
+                      </div>
+                    </article>
+                  {% endfor %}
+                </div>
+                <p class="muted">{{ row.match_count }} match{{ row.match_count|pluralize }} found.</p>
+              {% else %}
+                <div class="empty"><p>No current matches.</p></div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </section>
+    {% endfor %}
+  {% else %}
+    <div class="empty">
+      <p>You don’t have any borrow requests yet.</p>
+      <a class="btn" href="{% url 'need_add' %}">Create a borrow request</a>
+    </div>
+  {% endif %}
+{% endblock %}

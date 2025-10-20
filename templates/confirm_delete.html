@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Delete “{{ tb.title }}” · ConcordiaBook{% endblock %}
+{% block content %}
+  <h2>Delete textbook</h2>
+  <p>Are you sure you want to delete this item?</p>
+  <article class="card">
+    <div class="card-title">{{ tb.title }}</div>
+    <div class="card-sub">by {{ tb.author }}</div>
+    <div class="meta">
+      {% if tb.edition %}<span class="pill">Edition: {{ tb.edition }}</span>{% endif %}
+      <span class="pill">Course: {{ tb.course_code }}</span>
+      <span class="pill">Condition: {{ tb.get_condition_display }}</span>
+    </div>
+  </article>
+  <form method="post" action="{% url 'delete_textbook' tb.pk %}" class="actions">
+    {% csrf_token %}
+    <button type="submit" class="btn danger">Yes, delete</button>
+    <a class="btn" href="{% url 'my_textbooks' %}">Cancel</a>
+  </form>
+{% endblock %}

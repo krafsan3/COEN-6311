@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Login · ConcordiaBook{% endblock %}
+{% block content %}
+  <h2>Login</h2>
+  <form method="post" class="form">
+    {% csrf_token %}
+    <label>Concordia ID <input type="text" name="concordia_id" placeholder="40257685" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit" class="btn">Login</button>
+  </form>
+  <p class="muted">No account? <a href="{% url 'signup' %}">Sign up</a></p>
+{% endblock %}

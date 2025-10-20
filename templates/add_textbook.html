@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Add Textbook · ConcordiaBook{% endblock %}
+{% block content %}
+  <h2>Add a textbook I HAVE</h2>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save</button>
+    <a class="btn" href="{% url 'my_textbooks' %}">Cancel</a>
+  </form>
+{% endblock %}

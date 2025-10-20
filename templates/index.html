@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Home · ConcordiaBook{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Find, lend, or borrow textbooks by course</h1>
+    <p class="muted">Example: <code>COMP346</code>, <code>SOEN341</code>, <code>COMP348</code></p>
+
+    <form action="{% url 'search_redirect' %}" method="get" class="search-form">
+      <input type="text" name="course_code" placeholder="Enter course code (e.g., COMP346)" required>
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="quick-actions">
+      <a class="btn" href="{% url 'add_textbook' %}">Add a book I’m lending</a>
+      <a class="btn secondary" href="{% url 'need_add' %}">Create a borrow request</a>
+      <a class="btn secondary" href="{% url 'browse_all' %}">Browse all courses</a>
+    </div>
+  </section>
+{% endblock %}

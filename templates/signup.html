@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sign Up · ConcordiaBook{% endblock %}
+{% block content %}
+  <h2>Create your account</h2>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>Concordia ID (8 digits) {{ form.concordia_id }}</label>
+    <label>Password {{ form.password1 }}</label>
+    <label>Confirm Password {{ form.password2 }}</label>
+    {% if form.errors %}
+      <div class="messages">
+        {% for field, errs in form.errors.items %}
+          {% for e in errs %}<div class="msg warning">{{ e }}</div>{% endfor %}
+        {% endfor %}
+      </div>
+    {% endif %}
+    <button type="submit" class="btn">Create Account</button>
+  </form>
+{% endblock %}

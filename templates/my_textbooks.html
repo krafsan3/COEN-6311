@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}I’m Lending · ConcordiaBook{% endblock %}
+{% block content %}
+  <h2>I’m Lending</h2>
+  {% if textbooks %}
+    <div class="grid">
+      {% for book in textbooks %}
+        <article class="card">
+          <div class="card-title">{{ book.title }}</div>
+          <div class="card-sub">by {{ book.author }}</div>
+          <div class="meta">
+            {% if book.edition %}<span class="pill">Edition: {{ book.edition }}</span>{% endif %}
+            {% if book.year %}<span class="pill">{{ book.year }}</span>{% endif %}
+            <span class="pill">Course: {{ book.course_code }}</span>
+            <span class="pill">Condition: {{ book.get_condition_display }}</span>
+            <span class="pill">Available: {{ book.availability|yesno:"Yes,No" }}</span>
+          </div>
+          <div style="margin-top:.6rem;">
+            <a class="btn danger" href="{% url 'delete_textbook_confirm' book.pk %}">Remove</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <p>You haven’t added any books to lend yet.</p>
+      <a class="btn" href="{% url 'add_textbook' %}">Add a book I’m lending</a>
+    </div>
+  {% endif %}
+{% endblock %}

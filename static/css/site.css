@@ -1,0 +1,184 @@
+/* ConcordiaBook Theme — Dark Maroon Accent */
+
+/* Variables */
+:root {
+  --maroon: #660e2c;     /* dark maroon */
+  --maroon-light: #7a1f3d;
+  --gray-bg: #f7f7f9;
+  --gray-border: #e5e7eb;
+  --text-main: #222;
+  --text-muted: #666;
+}
+
+/* Layout */
+body {
+  font-family: system-ui, Arial, sans-serif;
+  margin: 0;
+  background: var(--gray-bg);
+  color: var(--text-main);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.2rem;
+}
+
+/* Header & Footer */
+.site-header, .site-footer {
+  background: white;
+  border-bottom: 1px solid var(--gray-border);
+}
+
+.site-footer {
+  border-top: 1px solid var(--gray-border);
+  border-bottom: none;
+  margin-top: 2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Brand + Navigation */
+.brand {
+  font-weight: 800;
+  margin-right: 1rem;
+  text-decoration: none;
+  color: var(--maroon);
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.brand img {
+  height: 38px;
+  width: auto;
+}
+
+nav a {
+  margin-right: .75rem;
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 500;
+  border-radius: 6px;
+  padding: .3rem .55rem;
+}
+
+nav a:hover {
+  background: var(--maroon-light);
+  color: white;
+}
+
+.muted { color: var(--text-muted); }
+
+/* Buttons */
+.btn, .search-form button {
+  background: var(--maroon);
+  color: white;
+  border: 1px solid transparent;
+  padding: .6rem .9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn:hover, .search-form button:hover {
+  background: var(--maroon-light);
+}
+
+.btn.secondary {
+  background: white;
+  color: var(--maroon);
+  border: 1px solid var(--maroon);
+}
+
+.btn.secondary:hover {
+  background: var(--maroon);
+  color: white;
+}
+
+/* Search bar */
+.search-form {
+  display: flex;
+  gap: .5rem;
+  margin: 1rem 0;
+}
+
+.search-form input {
+  flex: 1;
+  padding: .6rem .8rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* Cards & Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--gray-border);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+  transition: border-color .2s;
+}
+
+.card:hover {
+  border-color: var(--maroon);
+}
+
+.card-title { font-weight: 700; margin-bottom: .25rem; color: var(--maroon); }
+.card-sub { color: #555; margin-bottom: .5rem; }
+
+.pill {
+  display: inline-block;
+  font-size: .85rem;
+  background: #f1f5f9;
+  border: 1px solid var(--gray-border);
+  border-radius: 999px;
+  padding: .2rem .6rem;
+  margin-right: .3rem;
+}
+
+/* Messages */
+.messages { margin: 1rem 0; }
+.msg {
+  padding: .75rem;
+  border-radius: 8px;
+  margin-bottom: .5rem;
+}
+.msg.warning {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+
+/* Empty state */
+.empty {
+  background: #fff;
+  border: 1px dashed var(--gray-border);
+  padding: 1.2rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* Pager */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 1rem 0;
+}
+.pager a {
+  text-decoration: none;
+  padding: .35rem .6rem;
+  border: 1px solid var(--gray-border);
+  border-radius: 8px;
+  background: white;
+}
+.pager a:hover {
+  background: var(--maroon-light);
+  color: white;
+}
